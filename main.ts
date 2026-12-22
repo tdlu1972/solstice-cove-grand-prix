@@ -1,14 +1,16 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Packages Solstice Cove Grand Prix for make.fun (Node 22, standard library only).
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
+// The game is an original 3D arcade kart racer. It has six karts, three circuits with shortcuts
+// (Citrus Quay, Saffron Switchbacks and Pinwheel Orchard), a three-tier drift with mini-turbos and
+// six position-weighted items. It is plain static files in game/: game/index.html plus its ES
+// modules, WebGL2, a Canvas2D HUD and a Web Audio synth. There is no build step, no library and no
+// network request.
+//
+// This program copies game/ and screenshots/ (four 1280x720 JPEGs rendered by
+// tools/play-and-capture.mjs; 1-grid.jpg is the cover) to /output. It writes /output/dossier.json
+// with the vendored make.fun library, then prints a short summary of what it packaged.
+//
+// Play it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
@@ -43,12 +45,40 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  printPackageSummary(out);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
   // grader keeps a run's output from you, so a local run (above) is where you read this before you submit.
   console.error(refusalReport(out, 'game', caps, err));
   process.exitCode = 1;
+}
+
+/** Print what was packaged: game/ file count and bytes, each screenshot with its size, and dossier.json's size. */
+function printPackageSummary(outDir: string): void {
+  const kib = (bytes: number): string => `${(bytes / 1024).toFixed(1)} KiB`;
+  let gameFiles = 0;
+  let gameBytes = 0;
+  const stack = [join(outDir, 'game')];
+  while (stack.length > 0) {
+    const dir = stack.pop()!;
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const path = join(dir, e.name);
+      if (e.isDirectory()) stack.push(path);
+      else if (e.isFile()) {
+        gameFiles++;
+        gameBytes += lstatSync(path).size;
+      }
+    }
+  }
+  const shotsDir = join(outDir, 'screenshots');
+  const shots = readdirSync(shotsDir).filter((name) => !name.startsWith('.')).sort();
+  console.log(`Solstice Cove Grand Prix packaged in ${outDir}`);
+  console.log(`  game/: ${gameFiles} files, ${gameBytes.toLocaleString('en-US')} bytes (${kib(gameBytes)})`);
+  console.log(`  screenshots/: ${shots.length}${shots.length > 0 ? ` (cover: ${shots[0]})` : ''}`);
+  for (const name of shots) console.log(`    ${name}  ${kib(lstatSync(join(shotsDir, name)).size)}`);
+  const dossierBytes = lstatSync(join(outDir, 'dossier.json')).size;
+  console.log(`  dossier.json: ${dossierBytes.toLocaleString('en-US')} bytes (${kib(dossierBytes)})`);
 }
 
 // ---- dossier refusals: this block is the same in every make.fun game and app kit's main.ts ----
