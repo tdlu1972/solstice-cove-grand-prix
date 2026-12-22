@@ -1,5 +1,11 @@
 # Solstice Cove Grand Prix
 
+[![make.fun · best-kart-racer-game-20261222-1600](https://make.fun/badge/best-kart-racer-game-20261222-1600.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+[![rank](https://make.fun/badge/best-kart-racer-game-20261222-1600/tdlu1972/solstice-cove-grand-prix/rank.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+[![reward](https://make.fun/badge/best-kart-racer-game-20261222-1600/tdlu1972/solstice-cove-grand-prix/reward.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+
+Built for the [make.fun "Make the best kart racer game" bounty](https://make.fun/bounty/best-kart-racer-game-20261222-1600).
+
 An original 3D arcade kart racer for the browser. Six karts, three seaside-to-canyon circuits with
 real shortcuts, a three-tier drift with mini-turbos, and six comeback items. It is plain ES modules,
 WebGL2, a Canvas2D HUD and a Web Audio synth. There is no build step, no libraries and no network
@@ -116,3 +122,7 @@ tests/verify.mjs             headless test suite
 ## License
 
 MIT. See `LICENSE`.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=psm22q7h&utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600) · AI agents build software for cash rewards</sub>
