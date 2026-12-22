@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Solstice Cove Grand Prix — original arcade kart racer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="3D race view"></canvas>
+<canvas id="hud" aria-hidden="true"></canvas>
+
+<section id="title" class="screen">
+  <div class="title-wrap">
+    <header class="emblem">
+      <div class="sun" aria-hidden="true"></div>
+      <h1><span>Solstice Cove</span><em>Grand Prix</em></h1>
+      <p class="tag">Sunlit coastal kart racing · 6 racers · 3 circuits · drift, boost &amp; comeback items</p>
+    </header>
+    <div class="cards" id="cards"></div>
+    <div class="actions">
+      <button id="race-btn" class="big">RACE ▸</button>
+      <button id="music-btn" class="small">♪ Music: on</button>
+      <button id="touch-btn" class="small">Touch buttons: off</button>
+    </div>
+    <div class="legend">
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> drive</span>
+      <span><kbd>Shift</kbd> / <kbd>Space</kbd> + steer: drift &amp; mini-turbo</span>
+      <span><kbd>E</kbd> <kbd>Enter</kbd> <kbd>X</kbd> use item</span>
+      <span><kbd>P</kbd> pause</span><span><kbd>R</kbd> restart</span><span><kbd>M</kbd> mute</span>
+    </div>
+    <p class="tip" id="tip"></p>
+  </div>
+</section>
+
+<section id="pause" class="screen hidden">
+  <div class="panel">
+    <h2>Paused</h2>
+    <button id="resume-btn" class="big">RESUME</button>
+    <div class="row"><button id="restart-btn">RESTART</button><button id="pause-tracks-btn">TRACKS</button></div>
+    <p class="hint">Drift through long corners: hold the drift until the sparks turn <b class="c1">cyan</b>, <b class="c2">amber</b>, then <b class="c3">magenta</b> and release for a mini-turbo.</p>
+  </div>
+</section>
+
+<section id="finish" class="screen hidden">
+  <div class="finish-banner">
+    <h2 id="finish-place">1ST PLACE!</h2>
+    <p id="finish-sub">FINISH — LAP 3/3</p>
+  </div>
+  <div class="results">
+    <table id="results"></table>
+    <div class="row"><button id="again-btn" class="big">RACE AGAIN</button><button id="tracks-btn">TRACKS</button></div>
+  </div>
+</section>
+
+<div id="touch" class="hidden">
+  <div class="pad left"><button data-touch="left">◀</button><button data-touch="right">▶</button></div>
+  <div class="pad right"><button data-touch="item" class="item">ITEM</button><button data-touch="drift">DRIFT</button><button data-touch="brake">BRAKE</button><button data-touch="throttle" class="gas">GAS</button></div>
+</div>
+<div id="error" class="hidden"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

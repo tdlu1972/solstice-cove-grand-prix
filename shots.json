@@ -1,0 +1,26 @@
+[
+  {
+    "file": "1-grid.jpg",
+    "shot": "grid",
+    "seed": 1,
+    "caption": "Citrus Quay: six karts launch from the grid under the start gantry; the player nails a rocket start on GO!"
+  },
+  {
+    "file": "2-drift.jpg",
+    "shot": "drift",
+    "seed": 1,
+    "caption": "Power-sliding into the harbour hairpin with tier-two drift sparks, a Brass Bumper in the item slot and the Timber Pier shortcut on the minimap."
+  },
+  {
+    "file": "3-shortcut.jpg",
+    "shot": "shortcut",
+    "seed": 1,
+    "caption": "Leading across the Timber Pier shortcut with a Triple Surge while a rival spins out from a hit."
+  },
+  {
+    "file": "4-finish.jpg",
+    "shot": "finish",
+    "seed": 1,
+    "caption": "Chequered flag: confetti over the grandstands and the final standings with lap times, drift boosts and hits."
+  }
+]
